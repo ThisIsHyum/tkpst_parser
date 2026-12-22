@@ -1,0 +1,20 @@
+services:
+  parser:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: tkpst_parser-parser:latest
+    container_name: tkpst_parser
+    restart: unless-stopped
+    environment:
+      - PARSER_OSAURL=${PARSER_OSAURL}
+      - PARSER_TOKEN=${PARSER_TOKEN}
+      - PARSER_RETRIES=${PARSER_RETRIES:-3}
+      - PARSER_RETRY_DELAY=${PARSER_RETRY_DELAY:-2s}
+      - PARSER_TIMEOUT=${PARSER_TIMEOUT:-10s}
+      - PARSER_INTERVAL=${PARSER_INTERVAL:-1h}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
